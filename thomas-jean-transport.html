@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thomas Jean Transport – Intrants agricoles | Leboncoin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #F56B2A;
+      --orange-light: #fff3ed;
+      --bg: #f5f5f5;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --border: #e0e0e0;
+      --green: #2e7d32;
+      --green-light: #e8f5e9;
+      --badge-bg: #fff3e0;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER LEBONCOIN ── */
+    header {
+      background: var(--white);
+      border-bottom: 2px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .lbc-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--orange);
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .lbc-logo span { color: #333; }
+    .header-search {
+      flex: 1;
+      max-width: 420px;
+      height: 36px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 0 12px;
+      font-size: 14px;
+      background: var(--bg);
+      outline: none;
+    }
+    .header-search:focus { border-color: var(--orange); }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb {
+      background: var(--white);
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb a { color: var(--orange); text-decoration: none; }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* ── MAIN LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 680px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    /* ── MAIN CARD ── */
+    .main-card {
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Photo gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 4px;
+      background: #222;
+      height: 300px;
+    }
+    .gallery-main {
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-main img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-side {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .gallery-side img {
+      width: 100%;
+      flex: 1;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-count {
+      position: absolute;
+      bottom: 10px; right: 10px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Content */
+    .card-content { padding: 20px; }
+
+    .ad-category {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .ad-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+    .badge-green { background: var(--green-light); color: var(--green); }
+    .badge-orange { background: var(--badge-bg); color: var(--orange); }
+    .badge-blue { background: #e3f2fd; color: #1565c0; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    /* Services list */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 500px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+    .service-item {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .service-icon { font-size: 22px; margin-bottom: 4px; }
+    .service-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+    /* Description */
+    .description {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #333;
+      white-space: pre-line;
+    }
+
+    /* Zone */
+    .zone-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .zone-tag {
+      background: #f0f0f0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    /* Partenariat */
+    .partner-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--green-light);
+      border: 1px solid #a5d6a7;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+    .partner-icon { font-size: 28px; }
+    .partner-text { font-size: 13px; line-height: 1.5; }
+    .partner-text strong { color: var(--green); display: block; font-size: 14px; }
+
+    /* Date posted */
+    .posted-date {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 12px; }
+
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .seller-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .seller-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--orange);
+      flex-shrink: 0;
+    }
+    .seller-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .seller-name {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .seller-type {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .seller-badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 4px;
+    }
+
+    .btn-phone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+      margin-bottom: 10px;
+    }
+    .btn-phone:hover { background: #e05a1e; transform: translateY(-1px); }
+    .btn-phone:active { transform: translateY(0); }
+
+    .btn-message {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--white);
+      color: var(--orange);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px;
+      border: 2px solid var(--orange);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-message:hover { background: var(--orange-light); }
+
+    .response-time {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .response-time strong { color: var(--green); }
+
+    /* Info card */
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--muted); }
+    .info-value { font-weight: 700; color: var(--text); }
+
+    /* Safety banner */
+    .safety-banner {
+      background: #fffde7;
+      border: 1px solid #ffe082;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #795548;
+      line-height: 1.5;
+    }
+    .safety-banner strong { color: #e65100; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="lbc-logo">le<span>boncoin</span></div>
+    <input class="header-search" type="text" placeholder="Rechercher sur leboncoin..." readonly/>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="#">Accueil</a><span>›</span>
+    <a href="#">Services</a><span>›</span>
+    <a href="#">Transport & Déménagement</a><span>›</span>
+    <a href="#">Haute-Garonne (31)</a>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="container">
+
+    <!-- LEFT: MAIN CARD -->
+    <div class="main-card">
+
+      <!-- GALLERY -->
+      <div class="gallery">
+        <div class="gallery-main">
+          <img src="faisnmoi_un_logo_202604210939.png" alt="Thomas Jean Transport – Logo officiel"/>
+          <span class="photo-count">📷 2 photos</span>
+        </div>
+        <div class="gallery-side">
+          <img src="tenue_de_chauffeur_202604210939.png" alt="Thomas Jean – Chauffeur professionnel"/>
+        </div>
+      </div>
+
+      <!-- CARD CONTENT -->
+      <div class="card-content">
+        <div class="ad-category">🚜 Services › Transport agricole</div>
+        <h1 class="ad-title">Transport d'intrants agricoles – Engrais, Semences, Phyto | Livraison &lt; 24h</h1>
+
+        <div class="badges">
+          <span class="badge badge-green">✅ Livraison en moins de 24h</span>
+          <span class="badge badge-orange">🌾 Partenaire Val de Gascogne</span>
+          <span class="badge badge-blue">📍 31 • 46 • 09 • 65</span>
+        </div>
+
+        <hr class="divider"/>
+
+        <p class="section-title">Mes prestations</p>
+        <div class="services-grid">
+          <div class="service-item">
+            <div class="service-icon">🌱</div>
+            <div class="service-label">Semences</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">⚗️</div>
+            <div class="service-label">Phytosanitaires</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">💧</div>
+            <div class="service-label">Engrais</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">⚡</div>
+            <div class="service-label">Livraison express</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">📦</div>
+            <div class="service-label">Vrac & conditionné</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">📞</div>
+            <div class="service-label">Disponible 6j/7</div>
+          </div>
+        </div>
+
+        <hr class="divider"/>
+
+        <p class="section-title">Description</p>
+        <p class="description">Vous êtes agriculteur en Haute-Garonne, Ariège, Hautes-Pyrénées ou dans le Lot ?
+
+<strong>Thomas Jean Transport</strong> assure la livraison de vos intrants directement sur votre exploitation, avec le sérieux et la réactivité que votre activité exige.
+
+🚚 <strong>Livraison garantie en moins de 24h</strong>, même en période de campagne.
+
+Je transporte tous types d'intrants agricoles : engrais (vrac et conditionné), semences certifiées, et produits phytosanitaires.
+
+Travaillant en partenariat avec la coopérative <strong>Val de Gascogne</strong>, je connais parfaitement les exigences du milieu agricole et les contraintes de vos périodes d'activité.
+
+Références disponibles sur demande. Devis gratuit et sans engagement.</p>
+
+        <hr class="divider"/>
+
+        <p class="section-title">Zone d'intervention</p>
+        <div class="zone-list">
+          <span class="zone-tag">📍 Haute-Garonne (31)</span>
+          <span class="zone-tag">📍 Lot (46)</span>
+          <span class="zone-tag">📍 Ariège (09)</span>
+          <span class="zone-tag">📍 Hautes-Pyrénées (65)</span>
+        </div>
+
+        <div class="partner-box">
+          <div class="partner-icon">🌾</div>
+          <div class="partner-text">
+            <strong>Partenaire officiel Val de Gascogne</strong>
+            Coopérative agricole de référence en Gascogne — garantie de sérieux et de confiance pour vos livraisons.
+          </div>
+        </div>
+
+        <p class="posted-date">📅 Annonce publiée le 21 avril 2026 · Mise à jour aujourd'hui</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- CONTACT CARD -->
+      <div class="contact-card">
+        <div class="seller-info">
+          <div class="seller-avatar">
+            <img src="tenue_de_chauffeur_202604210939.png" alt="Thomas Jean"/>
+          </div>
+          <div>
+            <div class="seller-name">Thomas Jean</div>
+            <div class="seller-type">Professionnel indépendant</div>
+            <span class="seller-badge">✔ Vérifié</span>
+          </div>
+        </div>
+
+        <a href="tel:0607023235" class="btn-phone">
+          📞 &nbsp;06 07 02 32 35
+        </a>
+        <button class="btn-message">✉️ &nbsp;Envoyer un message</button>
+
+        <div class="response-time">
+          ⏱ Répond généralement <strong>sous quelques heures</strong>
+        </div>
+      </div>
+
+      <!-- INFO CARD -->
+      <div class="info-card">
+        <div class="info-row">
+          <span class="info-label">Catégorie</span>
+          <span class="info-value">Transport agricole</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Délai</span>
+          <span class="info-value">⚡ &lt; 24h</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Disponibilité</span>
+          <span class="info-value">6 jours / 7</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Devis</span>
+          <span class="info-value">Gratuit</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Zone</span>
+          <span class="info-value">31 · 46 · 09 · 65</span>
+        </div>
+      </div>
+
+      <!-- SAFETY -->
+      <div class="safety-banner">
+        <strong>Conseil sécurité leboncoin</strong><br/>
+        Ne versez jamais d'acompte avant d'avoir rencontré le prestataire. Privilégiez les échanges en direct.
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
